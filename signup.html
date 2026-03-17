@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Ray FUNDS | Create Account</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+<div class="auth-container">
+    <form class="form-box" id="signupForm">
+        <div class="form-header">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <div class="logo">Ray <span>FUNDS</span></div>
+            </a>
+            <h2>Create An Account</h2>
+            <p>Your account will be pending until admin approval.</p>
+        </div>
+
+        <div class="input-row">
+            <div class="input-group">
+                <i class="fa fa-user"></i>
+                <input type="text" id="fname" placeholder="First Name" required>
+            </div>
+            <div class="input-group">
+                <i class="fa fa-user"></i>
+                <input type="text" id="lname" placeholder="Last Name" required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-envelope"></i>
+            <input type="email" id="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-lock"></i>
+            <input type="password" id="pass" placeholder="Password" required>
+        </div>
+
+        <div class="form-flex">
+            <div class="gender-selection">
+                <label class="radio-label"><input type="radio" name="gender" value="male"> <span>Male</span></label>
+                <label class="radio-label"><input type="radio" name="gender" value="female"> <span>Female</span></label>
+            </div>
+            <select class="country" id="country">
+                <option selected disabled>Select Country</option>
+                <option>Bangladesh</option>
+                <option>United States</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+    </form>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyB5Q4prcTPLYriIJm2JX8DU1BlEdKLh0Y",
+        authDomain: "rayfund-d1b65.firebaseapp.com",
+        projectId: "rayfund-d1b65",
+        storageBucket: "rayfund-d1b65.firebasestorage.app",
+        messagingSenderId: "151641762063",
+        appId: "1:151641762063:web:77186a5173144875c0f67a",
+        measurementId: "G-HN151LPKXX"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('pass').value;
+
+        firebase.auth().createUserWithEmailAndPassword(email, password)
+            .then((userCredential) => {
+                return db.collection("users").doc(userCredential.user.uid).set({
+                    firstName: document.getElementById('fname').value,
+                    lastName: document.getElementById('lname').value,
+                    email: email,
+                    status: "pending",
+                    createdAt: new Date()
+                });
+            })
+            .then(() => {
+                alert("Account created! Wait for admin approval.");
+                window.location.href = "index.html";
+            })
+            .catch((error) => alert(error.message));
+    });
+</script>
+</body>
+</html>

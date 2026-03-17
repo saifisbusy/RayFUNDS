@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ray FUNDS | Empowering Global Innovation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">Ray <span>FUNDS</span></div>
+        <div class="nav-links">
+            <a href="signup.html" class="btn btn-outline">Create Account</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="container">
+        <h1>Funding the next <br>generation of companies.</h1>
+        <p class="hero-lead">Ray FUNDS connects visionary founders with strategic capital.</p>
+        <a href="signup.html" class="btn btn-primary main-cta">Apply for Investment</a>
+    </div>
+</header>
+
+<section class="apply-form">
+    <div class="container small">
+        <h2>Start Your Application</h2>
+        <form id="proposalForm">
+            <input type="text" placeholder="Company Name" required>
+            <input type="url" placeholder="Company Website (URL)">
+            <input type="text" placeholder="Current Monthly Revenue" required>
+            <textarea placeholder="Describe your mission..." rows="6"></textarea>
+            <button type="button" onclick="handleProposalSubmit()" class="btn btn-primary full-width">Submit Proposal</button>
+        </form>
+    </div>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyB5Q4prcTPLYriIJm2JX8DU1BlEdKLh0Y",
+        authDomain: "rayfund-d1b65.firebaseapp.com",
+        projectId: "rayfund-d1b65",
+        storageBucket: "rayfund-d1b65.firebasestorage.app",
+        messagingSenderId: "151641762063",
+        appId: "1:151641762063:web:77186a5173144875c0f67a",
+        measurementId: "G-HN151LPKXX"
+    };
+    firebase.initializeApp(firebaseConfig);
+
+    function handleProposalSubmit() {
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+                alert("Proposal submitted successfully!");
+            } else {
+                alert("Warning: You must create an account and get admin approval before submitting a proposal.");
+                window.location.href = "signup.html";
+            }
+        });
+    }
+</script>
+</body>
+</html>
